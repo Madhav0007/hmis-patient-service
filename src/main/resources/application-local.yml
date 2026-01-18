@@ -1,0 +1,33 @@
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:9002
+          jwk-set-uri: http://localhost:9002/.well-known/jwks.json
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+    driver-class-name: ${SPRING_DATASOURCE_DRIVER_CLASS_NAME}
+    hikari:
+      maximum-pool-size: 5
+    jpa:
+      show-sql: true
+      hibernate:
+        ddl-auto: none #update / create-drop
+      properties:
+        hibernate:
+          format_sql: true
+          dialect: ${JPA_HIBERNATE_DIALECT}
+logging:
+  level:
+    root: DEBUG #FATAL, ERROR, WARN, INFO, DEBUG, TRACE
+token:
+  signing:
+    key: 2CtkgbfopE5MXqOEFeR8c1uyHWxqhWOsfyoamJhL9ozPytXhqrseNYvyL6YXVQ75
+cors:
+  allowed-origins: ${ALLOWED_ORIGINS}
+ftp:
+  base:
+    path: https://storage.googleapis.com/test-ftp-files-artem-data-mumbai/ftp

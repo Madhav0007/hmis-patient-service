@@ -1,0 +1,32 @@
+server:
+  port: 9010
+  #compression:
+    #enabled: true
+spring:
+  application:
+    name: masters-api
+  profiles:
+    group:
+      local: local
+      dev: dev
+      qa: qa
+    active: local
+
+logging:
+  level:
+    org:
+      springframework: TRACE #trace
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} ${LOG_LEVEL_PATTERN:-%5p} %m%n"
+
+sentry:
+  dsn: ${MASTER_API_SENTRY_DSN_URL:}
+  traces-sample-rate: 0.1
+  enable-tracing: true
+
+#eureka:
+#  instance:
+#    preferIpAddress: true
+#  client:
+#    serviceUrl:
+#      defaultZone: ${EUREKA_BASE_URL}/eureka/
